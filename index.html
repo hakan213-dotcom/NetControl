@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart WiFi Management</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">W</div><div><b>NetControl</b><small>WiFi Management</small></div></div>
+    <div class="nav-label">MAIN MENU</div>
+    <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-page="devices">▣ <span>MAC Registration</span></button>
+    <button class="nav" data-page="traffic">⇅ <span>Traffic Engineering</span></button>
+    <button class="nav" data-page="content">◈ <span>Content Moderation</span></button>
+    <div class="sidebar-note"><b>Prototype mode</b><p>Local admin dashboard. Network enforcement depends on Windows/router support.</p></div>
+  </aside>
+  <main class="main">
+    <header><div><small class="eyebrow">NETWORK CONTROL CENTER</small><h1 id="pageTitle">Dashboard</h1></div><div class="admin">● <span>Administrator</span></div></header>
+    <section id="dashboard" class="page active">
+      <div class="welcome"><div><h2>Network overview</h2><p>Manage registered devices and network policies.</p></div><span class="live">● SYSTEM ONLINE</span></div>
+      <div class="stats">
+        <div class="stat"><small>REGISTERED DEVICES</small><strong id="total">0</strong><span>All registered devices</span></div>
+        <div class="stat"><small>ALLOWED</small><strong id="allowed">0</strong><span>Approved devices</span></div>
+        <div class="stat"><small>BLOCKED</small><strong id="blocked">0</strong><span>Restricted devices</span></div>
+        <div class="stat"><small>BLOCKED SITES</small><strong id="sitesCount">0</strong><span>Moderation list</span></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>Registered devices</h3><p>Current device access list</p></div><button class="primary" onclick="showPage('devices')">Manage devices →</button></div><div id="dashDevices"></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Latest administrator actions</p></div></div><div id="logs"></div></div>
+    </section>
+
+    <section id="devices" class="page">
+      <div class="intro"><h2>MAC Address Registration</h2><p>Register devices and change their access status.</p></div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Register new device</h3><p>Enter the device information below.</p></div><button class="secondary" id="scanBtn">⌕ Scan network</button></div>
+        <form id="deviceForm" class="form-grid">
+          <label>Device name<input id="deviceName" placeholder="e.g. Student Phone" required></label>
+          <label>MAC address<input id="mac" placeholder="AA:BB:CC:11:22:33" required></label>
+          <label>IPv4 address (optional)<input id="ip" placeholder="e.g. 192.168.137.2"></label>
+          <button class="primary form-button">+ Register device</button>
+        </form><div id="scanResult" class="hint"></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>Device access list</h3><p>Allow or block registered devices.</p></div></div><div id="deviceTable"></div></div>
+    </section>
+
+    <section id="traffic" class="page">
+      <div class="intro"><h2>Traffic Engineering</h2><p>Configure bandwidth targets and connection priority.</p></div>
+      <div class="notice"><b>Important:</b> This prototype stores traffic policies. Applying real per-client bandwidth limits on Windows Mobile Hotspot requires a supported traffic-shaping layer or router integration.</div>
+      <div class="panel"><div class="panel-head"><div><h3>Bandwidth policies</h3><p>Set a target limit for each registered device.</p></div></div><div id="trafficTable"></div></div>
+    </section>
+
+    <section id="content" class="page">
+      <div class="intro"><h2>Content Moderation</h2><p>Maintain a list of domains that should be restricted.</p></div>
+      <div class="notice"><b>Important:</b> The block list is stored by this prototype. Enforcing domain filtering for every hotspot client requires a DNS filtering service configured for the hotspot network.</div>
+      <div class="panel"><div class="panel-head"><div><h3>Add blocked website</h3><p>Enter a domain name without https://</p></div></div>
+        <form id="siteForm" class="inline-form"><input id="domain" placeholder="e.g. example.com" required><button class="primary">Add to block list</button></form>
+        <div id="siteList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
